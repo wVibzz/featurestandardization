@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"package": "net.vibzz.featurestandardization.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"mixins": [
+		"MixinBeehiveTreeDecorator",
+		"MixinChunkGenerator",
+		"MixinChunkRegion",
+		"MixinChunkSerializer",
+		"MixinChunkStatus",
+		"MixinStructureManager",
+		"MixinSurfaceChunkGenerator",
+		"MixinTheEndBiomeSource",
+		"MixinThreadedAnvilChunkStorage",
+		"MixinWeightedBlockStateProvider"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

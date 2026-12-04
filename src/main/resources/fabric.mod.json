@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "featurestandardization",
+	"version": "${version}",
+	"name": "Feature Standardization",
+	"description": "Makes feature generation deterministic per seed.",
+	"authors": [
+		"Vibzz"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/featurestandardization/icon.png",
+	"environment": "*",
+	"accessWidener": "featurestandardization.accesswidener",
+	"mixins": [
+		"featurestandardization.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.14",
+		"minecraft": "1.16.1",
+		"java": ">=8"
+	}
+}
