@@ -26,7 +26,7 @@ public abstract class MixinChunkStatus {
 		if ((Object) this != ChunkStatus.NOISE || !(generator instanceof SurfaceChunkGenerator) || !TerrainQueue.hasSpareWorkers()) {
 			return original.call(world, generator, structureManager, lightingProvider, function, chunks);
 		}
-		return ((TerrainQueueHolder) world.getChunkManager().threadedAnvilChunkStorage).featureStandardization$getTerrainQueue()
+		return ((TerrainQueueHolder) world.getChunkManager().threadedAnvilChunkStorage).featurestandardization$getTerrainQueue()
 				.submit(() -> original.call(world, generator, structureManager, lightingProvider, function, chunks));
 	}
 }

@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.function.LongPredicate;
 
 public class ChunkOrder {
-	private static final int FEATURE_DISTANCE = 2;
+	public static final int FEATURE_DISTANCE = 2;
 	public static final int PORTAL_DISTANCE = 3;
 
 	private static final int SIZE = 3;
@@ -36,14 +36,14 @@ public class ChunkOrder {
 		return start != null && start.hasChildren();
 	}
 
-	public static List<ChunkPos> neighborsBeforeLight(int chunkX, int chunkZ) {
-		List<ChunkPos> neighbors = new ArrayList<>();
+	public static List<ChunkPos> portalsBeforeLight(int chunkX, int chunkZ, LongPredicate startsPortal) {
+		List<ChunkPos> portals = new ArrayList<>();
 		for (int x = chunkX - FEATURE_DISTANCE; x <= chunkX + FEATURE_DISTANCE; x++) {
 			for (int z = chunkZ - FEATURE_DISTANCE; z <= chunkZ + FEATURE_DISTANCE; z++) {
-				if (x != chunkX || z != chunkZ) neighbors.add(new ChunkPos(x, z));
+				if ((x != chunkX || z != chunkZ) && startsPortal.test(ChunkPos.toLong(x, z))) portals.add(new ChunkPos(x, z));
 			}
 		}
-		return neighbors;
+		return portals;
 	}
 
 	public static List<ChunkPos> earlierNeighbors(int chunkX, int chunkZ, LongPredicate startsPortal) {

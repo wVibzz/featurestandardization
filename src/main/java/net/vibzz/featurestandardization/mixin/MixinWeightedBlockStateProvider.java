@@ -4,7 +4,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.util.collection.WeightedList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.gen.stateprovider.WeightedBlockStateProvider;
-import net.vibzz.featurestandardization.DecorationRandom;
+import net.vibzz.featurestandardization.ChunkDecoration;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,7 +37,7 @@ public abstract class MixinWeightedBlockStateProvider {
 
 	@Inject(method = "getBlockState", at = @At("HEAD"), cancellable = true)
 	private void pickFromOriginalList(Random random, BlockPos pos, CallbackInfoReturnable<BlockState> cir) {
-		if (DecorationRandom.current() == null) return;
+		if (ChunkDecoration.current() == null) return;
 		WeightedList<BlockState> list = new WeightedList<>();
 		for (int i = 0; i < this.originalStates.size(); i++) {
 			list.add(this.originalStates.get(i), this.originalWeights.get(i));

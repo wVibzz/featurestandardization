@@ -45,7 +45,7 @@ public class ChunkWaits {
 		CompletableFuture<Either<Chunk, ChunkHolder.Unloaded>> existing = this.pendingFeatures.get(holder);
 		if (existing != null) return existing;
 
-		CompletableFuture<Either<Chunk, ChunkHolder.Unloaded>> future = this.findPortals(holder)
+		CompletableFuture<Either<Chunk, ChunkHolder.Unloaded>> future = this.findPortals(holder, ChunkStatus.FEATURES, ChunkOrder.PORTAL_DISTANCE)
 				.thenComposeAsync(portals -> this.waitForDecorated(holder, ChunkStatus.FEATURES, ChunkOrder.earlierNeighbors(holder.getPos().x, holder.getPos().z, portals::contains)), this.mainThread)
 				.thenComposeAsync(ignored -> this.shouldReach(holder, ChunkStatus.FEATURES) ? generation.get() : ChunkHolder.UNLOADED_CHUNK_FUTURE, this.mainThread);
 		this.pendingFeatures.put(holder, future);
@@ -57,7 +57,8 @@ public class ChunkWaits {
 		CompletableFuture<Either<Chunk, ChunkHolder.Unloaded>> existing = this.pendingLight.get(holder);
 		if (existing != null) return existing;
 
-		CompletableFuture<Either<Chunk, ChunkHolder.Unloaded>> future = this.waitForDecorated(holder, ChunkStatus.LIGHT, ChunkOrder.neighborsBeforeLight(holder.getPos().x, holder.getPos().z))
+		CompletableFuture<Either<Chunk, ChunkHolder.Unloaded>> future = this.findPortals(holder, ChunkStatus.LIGHT, ChunkOrder.FEATURE_DISTANCE)
+				.thenComposeAsync(portals -> this.waitForDecorated(holder, ChunkStatus.LIGHT, ChunkOrder.portalsBeforeLight(holder.getPos().x, holder.getPos().z, portals::contains)), this.mainThread)
 				.thenComposeAsync(ignored -> {
 					if (this.shouldReach(holder, ChunkStatus.LIGHT)) return generation.get();
 					onCancel.run();
@@ -68,14 +69,14 @@ public class ChunkWaits {
 		return future;
 	}
 
-	private CompletableFuture<Set<Long>> findPortals(ChunkHolder holder) {
+	private CompletableFuture<Set<Long>> findPortals(ChunkHolder holder, ChunkStatus waitingStatus, int distance) {
 		Set<Long> portals = new HashSet<>();
 		List<CompletableFuture<?>> waits = new ArrayList<>();
 		ChunkPos center = holder.getPos();
-		for (int x = center.x - ChunkOrder.PORTAL_DISTANCE; x <= center.x + ChunkOrder.PORTAL_DISTANCE; x++) {
-			for (int z = center.z - ChunkOrder.PORTAL_DISTANCE; z <= center.z + ChunkOrder.PORTAL_DISTANCE; z++) {
+		for (int x = center.x - distance; x <= center.x + distance; x++) {
+			for (int z = center.z - distance; z <= center.z + distance; z++) {
 				ChunkPos pos = new ChunkPos(x, z);
-				waits.add(this.waitFor(holder, ChunkStatus.FEATURES, pos, ChunkStatus.STRUCTURE_STARTS).thenAcceptAsync(chunk -> {
+				waits.add(this.waitFor(holder, waitingStatus, pos, ChunkStatus.STRUCTURE_STARTS).thenAcceptAsync(chunk -> {
 					if (chunk != null && ChunkOrder.startsPortal(chunk)) portals.add(pos.toLong());
 				}, this.mainThread));
 			}

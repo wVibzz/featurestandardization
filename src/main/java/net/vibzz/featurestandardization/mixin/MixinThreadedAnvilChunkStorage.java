@@ -56,7 +56,7 @@ public abstract class MixinThreadedAnvilChunkStorage implements TerrainQueueHold
 	}
 
 	@Override
-	public TerrainQueue featureStandardization$getTerrainQueue() {
+	public TerrainQueue featurestandardization$getTerrainQueue() {
 		return this.terrainQueue;
 	}
 
