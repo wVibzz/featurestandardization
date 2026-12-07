@@ -10,6 +10,7 @@
 		"MixinChunkStatus",
 		"MixinStructureManager",
 		"MixinSurfaceChunkGenerator",
+		"MixinTagMatchRuleTest",
 		"MixinTheEndBiomeSource",
 		"MixinThreadedAnvilChunkStorage",
 		"MixinWeightedBlockStateProvider"
