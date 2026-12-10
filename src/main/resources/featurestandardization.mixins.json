@@ -4,16 +4,24 @@
 	"compatibilityLevel": "JAVA_8",
 	"mixins": [
 		"MixinBeehiveTreeDecorator",
-		"MixinChunkGenerator",
+		"MixinBiomeCarvers",
 		"MixinChunkRegion",
 		"MixinChunkSerializer",
 		"MixinChunkStatus",
+		"MixinConfiguredSurfaceBuilder",
+		"MixinMineshaftCorridor",
+		"MixinPalettedBlockInfoList",
+		"MixinRavineCarver",
+		"MixinServerChunkManager",
+		"MixinStructureAccessor",
+		"MixinStructureLock",
 		"MixinStructureManager",
+		"MixinStructureStart",
 		"MixinSurfaceChunkGenerator",
 		"MixinTagMatchRuleTest",
-		"MixinTheEndBiomeSource",
 		"MixinThreadedAnvilChunkStorage",
-		"MixinWeightedBlockStateProvider"
+		"MixinWeightedList",
+		"WeightedListEntryAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

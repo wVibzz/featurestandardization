@@ -9,8 +9,6 @@ repositories {
 }
 
 loom {
-	accessWidenerPath = file('src/main/resources/featurestandardization.accesswidener')
-
 	mods {
 		featurestandardization {
 			sourceSet sourceSets.main
