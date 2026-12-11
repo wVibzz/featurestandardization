@@ -10,6 +10,7 @@
 	"license": "All-Rights-Reserved",
 	"icon": "assets/featurestandardization/icon.png",
 	"environment": "*",
+	"accessWidener": "featurestandardization.accesswidener",
 	"mixins": [
 		"featurestandardization.mixins.json"
 	],

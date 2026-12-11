@@ -5,6 +5,7 @@
 	"mixins": [
 		"MixinBeehiveTreeDecorator",
 		"MixinBiomeCarvers",
+		"MixinChunkGenerator",
 		"MixinChunkRegion",
 		"MixinChunkSerializer",
 		"MixinChunkStatus",
@@ -19,9 +20,9 @@
 		"MixinStructureStart",
 		"MixinSurfaceChunkGenerator",
 		"MixinTagMatchRuleTest",
+		"MixinTheEndBiomeSource",
 		"MixinThreadedAnvilChunkStorage",
-		"MixinWeightedList",
-		"WeightedListEntryAccessor"
+		"MixinWeightedBlockStateProvider"
 	],
 	"injectors": {
 		"defaultRequire": 1

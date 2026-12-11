@@ -1,24 +1,23 @@
 package net.vibzz.featurestandardization.mixin;
 
-import java.util.ArrayList;
-import java.util.List;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.structure.StructurePiece;
 import net.minecraft.structure.StructureStart;
 import net.minecraft.world.gen.chunk.SurfaceChunkGenerator;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Mixin(SurfaceChunkGenerator.class)
 public abstract class MixinSurfaceChunkGenerator {
-    @Redirect(
-            method = "method_26983",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/structure/StructureStart;getChildren()Ljava/util/List;")
-    )
-    private static List<StructurePiece> copyPieces(StructureStart<?> start) {
-        List<StructurePiece> pieces = start.getChildren();
-        synchronized (pieces) {
-            return new ArrayList<>(pieces);
-        }
-    }
+	@WrapOperation(method = "method_26983", at = @At(value = "INVOKE", target = "Lnet/minecraft/structure/StructureStart;getChildren()Ljava/util/List;"))
+	private static List<StructurePiece> copyPieces(StructureStart<?> start, Operation<List<StructurePiece>> original) {
+		List<StructurePiece> pieces = original.call(start);
+		synchronized (pieces) {
+			return new ArrayList<>(pieces);
+		}
+	}
 }
